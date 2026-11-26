@@ -65,16 +65,20 @@ export default function ExposureSimulator({
         {/* Outdoor Hours Slider */}
         <div>
           <div className="mb-1.5 flex items-center justify-between text-xs">
-            <span className="text-slate-300">Daily Outdoor Exposure</span>
+            <label htmlFor="outdoor-hours-slider" className="text-slate-300">
+              Daily Outdoor Exposure
+            </label>
             <span className="font-semibold text-cyan-300">{outdoorHours} hrs / day</span>
           </div>
           <input
+            id="outdoor-hours-slider"
             type="range"
             min={0.5}
             max={12}
             step={0.5}
             value={outdoorHours}
             onChange={(e) => onOutdoorHoursChange(Number(e.target.value))}
+            aria-label="Daily outdoor exposure hours"
             className="h-1.5 w-full cursor-pointer appearance-none rounded-lg bg-slate-800 accent-cyan-400"
           />
         </div>
@@ -91,6 +95,7 @@ export default function ExposureSimulator({
                 <button
                   key={opt.id}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setMaskType(opt.id)}
                   className={`rounded-xl border px-2.5 py-2 text-left transition ${
                     active
@@ -109,6 +114,7 @@ export default function ExposureSimulator({
         {/* Indoor HEPA Purifier Toggle */}
         <button
           type="button"
+          aria-pressed={indoorPurifier}
           onClick={() => setIndoorPurifier((v) => !v)}
           className={`flex w-full items-center justify-between rounded-xl border px-3.5 py-2.5 text-left transition ${
             indoorPurifier

@@ -142,7 +142,12 @@ export default function VayuBotPanel({
       </div>
 
       {/* Messages */}
-      <div className="flex-1 space-y-3 overflow-y-auto p-4">
+      <div
+        className="flex-1 space-y-3 overflow-y-auto p-4"
+        role="log"
+        aria-live="polite"
+        aria-label="VayuBot conversation messages"
+      >
         {messages.map((m, idx) => (
           <div
             key={idx}

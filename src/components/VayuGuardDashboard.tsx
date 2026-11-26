@@ -203,11 +203,13 @@ export default function VayuGuardDashboard() {
                     setSearchOpen(true);
                   }}
                   placeholder="Search any Indian city..."
+                  aria-label="Search any Indian city"
                   className="w-40 bg-transparent text-xs text-white placeholder-slate-500 focus:outline-none sm:w-52"
                 />
                 {searchQuery && (
                   <button
                     type="button"
+                    aria-label="Clear city search"
                     onClick={() => {
                       setSearchQuery("");
                       setSearchOpen(false);
@@ -702,17 +704,23 @@ export default function VayuGuardDashboard() {
 
       {/* Gemini Key Modal */}
       {keyModalOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="gemini-key-modal-title"
+        >
           <div className="w-full max-w-md rounded-2xl border border-white/15 bg-slate-950 p-6 shadow-2xl">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <KeyRound className="h-4 w-4 text-cyan-400" />
-                <h3 className="text-sm font-bold text-white">
+                <h3 id="gemini-key-modal-title" className="text-sm font-bold text-white">
                   Connect Google Gemini API Key
                 </h3>
               </div>
               <button
                 type="button"
+                aria-label="Close modal"
                 onClick={() => setKeyModalOpen(false)}
                 className="text-slate-400 hover:text-white"
               >
@@ -730,6 +738,7 @@ export default function VayuGuardDashboard() {
               value={draftApiKey}
               onChange={(e) => setDraftApiKey(e.target.value)}
               placeholder="AIza..."
+              aria-label="Google Gemini API key"
               className="mt-4 w-full rounded-xl border border-white/15 bg-slate-900 px-3.5 py-2.5 text-xs text-white placeholder-slate-500 focus:border-cyan-400 focus:outline-none"
             />
             <div className="mt-4 flex items-center justify-end gap-2">

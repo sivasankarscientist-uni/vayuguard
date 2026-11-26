@@ -37,8 +37,11 @@ npm run dev
 ```
 Open `http://localhost:3000`. You can also add a Gemini API key directly in the UI via the **Add Gemini Key** button for your current session.
 
-## Verification
+## Verification & Automated Tests
 ```bash
 npx tsc --noEmit
+npm test
 npm run build
 ```
+- **Unit & API Route Tests (`src/__tests__/`)**: Powered by Vitest covering CPCB NAQI sub-index breakpoints, 3-hour safest window detection, mask/HEPA lung-dose simulations, multilingual AI fallback (`en`, `hi`, `hinglish`), and Next.js API route handlers (`/api/aqi`, `/api/cities`, `/api/advisory`, `/api/chat`).
+- **CI Workflow**: Configured in `.github/workflows/ci.yml` to run type-checking, tests, and production builds automatically.
